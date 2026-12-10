@@ -98,7 +98,7 @@ if DATABASE_URL_POOLED:
     DATABASES["default"] = dj_database_url.config(
         default="DATABASE_URL_POOLED", conn_max_age=0, ssl_require=True
     )
-    
+
 DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 
