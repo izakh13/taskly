@@ -1,13 +1,22 @@
+import logging
+
 import pytest
 from django.contrib.auth.models import User
 from django.test import Client
 
-from .models import Task
+from .models import Category, Task
+
+DEFAULT_TASK_TITLE = "Buy milk"
+DEFAULT_CATEGORY_NAME = "Favorite"
+
+logger = logging.getLogger(__name__)
 
 
 @pytest.fixture
-def user_init():
+def user_init(caplog):
     user = User.objects.create_user(username="testuser", password="testpass123")
+    caplog.set_level(logging.INFO)
+    logger.info("Default user created!")
     return user
 
 
@@ -49,3 +58,9 @@ def create_tasks(authenticated_client):
             )
 
     return _create
+
+
+@pytest.fixture
+def category_init(user_init):
+    category = Category.objects.create(name=DEFAULT_CATEGORY_NAME, owner=user_init)
+    return category
