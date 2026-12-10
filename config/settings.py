@@ -93,11 +93,14 @@ DATABASES = {
     }
 }
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
-if DATABASE_URL:
+DATABASE_URL_POOLED = os.environ.get("DATABASE_URL_POOLED")
+if DATABASE_URL_POOLED:
     DATABASES["default"] = dj_database_url.config(
         default="DATABASE_URL_POOLED", conn_max_age=0, ssl_require=True
     )
+
+DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
+DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
