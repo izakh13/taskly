@@ -18,6 +18,7 @@ def pytest_configure():
         "django.contrib.staticfiles.storage.StaticFilesStorage"
     )
 
+
 @pytest.fixture
 def user_init(caplog):
     user = User.objects.create_user(username="testuser", password="testpass123")
