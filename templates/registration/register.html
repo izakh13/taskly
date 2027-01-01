@@ -1,17 +1,29 @@
-{% extends 'base.html' %}
-{% block content %}
-<div class="d-flex justify-content-center">
-    <div class="text-center">
-        <h1 class="mb-4">Registration</h1>
-        <form method="post" class="p-4 border rounded shadow bg-light">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit" class="btn btn-primary">Register</button>
-            <div class="d-flex flex-row justify-content-center align-items-baseline gap-2">
-                <div class="p-2 helptext">Already registered?</div>
-                <a class="p-2" href="{% url 'login' %}">Login</a>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <main class="auth-page">
+        <div class="authorization">
+            <h1 class="text-center">Registration</h1>
+            <form method="post" class="p-4 border rounded shadow bg-light">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <div class="info-box">
+                <div class="helptext">Already registered?</div>
+                <a href="{% url 'login' %}">Login</a>
             </div>
-        </form>
-    </div>
-</div>
-{% endblock %}
+        </div>
+    </main>
+</body>
+
+</html>
