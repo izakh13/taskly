@@ -1,6 +1,7 @@
 import logging
 
 import pytest
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import Client
 
@@ -10,6 +11,12 @@ DEFAULT_TASK_TITLE = "Buy milk"
 DEFAULT_CATEGORY_NAME = "Favorite"
 
 logger = logging.getLogger(__name__)
+
+
+def pytest_configure():
+    settings.STORAGES["staticfiles"]["BACKEND"] = (
+        "django.contrib.staticfiles.storage.StaticFilesStorage"
+    )
 
 
 @pytest.fixture
