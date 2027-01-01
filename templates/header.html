@@ -1,0 +1,20 @@
+<header class="nav-header">
+    <div class="brand-box">
+        <h1>Taskly</h1>
+        <span class="brand-description">A simple task menager</span>
+    </div>
+    <nav class="nav-menu-box">
+        <div class="nav-menu">
+            <a class="nav-menu-item" href="{% url 'task_list' %}" role="button">Tasks</a>
+            <a class="nav-menu-item" href="{% url 'task_create' %}" role="button">New task</a>
+            <a class="nav-menu-item" href="{% url 'category_list' %}" role="button">Categories</a>
+        </div>
+        <div class="user-info">
+            <span class="info-box">{{user}}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </nav>
+</header>
