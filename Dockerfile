@@ -10,6 +10,6 @@ COPY requirements-dev.txt ./
 RUN [ "$INSTALL_DEV_DEPENDENCIES" = "true" ] && pip install -r requirements-dev.txt || pip install -r requirements.txt
 COPY --chown=appuser:taskly . .
 USER appuser:taskly
-RUN python manage.py collectstatic --noinput
+RUN python manage.py collectstatic --noinput --clear
 ENTRYPOINT ["sh", "entrypoint.sh"]
 CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]
